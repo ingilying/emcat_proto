@@ -1,0 +1,53 @@
+syntax = "proto3";
+import "google/protobuf/timestamp.proto";
+
+package pb;
+
+option go_package = "internal/protocol/pb";
+
+enum SenderKind {
+    SENDERKIND_USER = 0;
+    SENDERKIND_CHANNEL = 1;
+}
+
+enum ChatKind {
+  CHATKIND_PRIVATE = 0;
+  CHATKIND_GROUP = 1;
+  CHATKIND_CHANNEL = 2;
+}
+
+message TextMessage { string content = 1; }
+
+message PictureMessage { string id = 1; }
+
+message RichMessage { string mk_content = 1; }
+
+message FileMessage { string id = 1; }
+
+message AddFriendMessage { string msg = 1;}
+
+message ChatMessage {
+    string conv_id = 1;
+    uint64 seq = 2;
+    string sender = 3;
+    string receiver = 4;
+    ChatKind chat_kind = 5;
+    google.protobuf.Timestamp created_at = 6;
+    oneof msg {
+        TextMessage text = 7;
+        PictureMessage pic = 8;
+        RichMessage rich = 9;
+        FileMessage file = 10;
+        AddFriendMessage friend = 11;
+    }
+}
+
+message GetUnRead {
+}
+
+message GetMessage {
+  SenderKind sender = 1;
+  string sender_id = 2;
+  ChatKind chat_kind = 3;
+
+}

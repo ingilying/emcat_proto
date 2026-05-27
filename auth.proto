@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/protocol/pb";
+
+message RegisterRequest {
+  string id = 1;
+  string pwd = 2;
+}
+
+message RegisterResponse {
+  bool result = 1;
+  string reason = 2;
+}
+
+message LoginWithToken {
+  string token = 1;
+  Device device = 2;
+}
+
+message LoginRequest {
+  string id = 1;
+  string pwd = 2;
+  Device device = 3;
+}
+
+message LoginResponse {
+  bool result = 1;
+  string reason = 2;
+}
+
+message KickRequest {
+  string device_uuid = 1;
+}
+
+message KickAnn {
+  bool result = 2;
+}
+
+message Device {
+  string uuid = 1;
+  string name = 2;
+}
+
+message DeviceListRequest {
+  bool place_holder = 1;
+}
+
+message DeviceList {
+  repeated Device devices = 1;
+}

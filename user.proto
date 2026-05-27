@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/protocol/pb";
+
+import "google/protobuf/timestamp.proto";
+
+message FriendRequest {
+    string id = 1;
+    string msg = 2;
+}
+
+// When id is empty, "result" represents the send status
+message FriendResponse {
+    string id = 1;
+    bool result = 2;
+}
+
+// When id is empty, return the requester's info
+message UserInfoRequest { string id = 1; }
+
+message UserInfo {
+    string id = 1;
+    string name = 2;
+    string bio = 3;
+    google.protobuf.Timestamp birthday = 4;
+}
+
+message UserInfoResp { bool res = 1; }
